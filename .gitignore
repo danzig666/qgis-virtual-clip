@@ -1,0 +1,11 @@
+# user data - never published
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+*.qgz
+*.qgs
+# build output
+dist/
+__pycache__/
+*.pyc
+.claude/

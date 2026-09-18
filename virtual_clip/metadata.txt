@@ -1,0 +1,21 @@
+[general]
+name=Virtual Clip
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Clip any vector layer with a polygon layer on the fly, as a live virtual layer (no data is copied).
+about=Creates a QGIS virtual layer that clips (or erases) the features of any point, line or polygon layer with the dissolved polygons of a mask layer. The result is a live SQL view: it follows every edit of the source and of the mask layer. Layers are picked with searchable combo boxes (case insensitive, substring match), the symbology of the source layer is copied to the result, and differing layer CRSs are handled by transforming the mask on the fly.
+    Hungarian: Tetszőleges vektoros réteget vág le virtuálisan (élő virtuális rétegként) egy poligon réteggel.
+version=1.0.0
+author=Danzig
+email=5346511+danzig666@users.noreply.github.com
+homepage=https://github.com/danzig666/qgis-virtual-clip
+repository=https://github.com/danzig666/qgis-virtual-clip
+tracker=https://github.com/danzig666/qgis-virtual-clip/issues
+tags=clip,virtual layer,vector,mask,intersection,erase,sql
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+changelog=1.0.0 - First release
