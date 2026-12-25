@@ -291,7 +291,7 @@ def create_clip_layer(
 
     layer = QgsVectorLayer(definition.toString(), name, "virtual")
     if not layer.isValid():
-        message = layer.dataProvider().error().message(False) if layer.dataProvider() else ""
+        message = layer.dataProvider().error().summary() if layer.dataProvider() else ""
         raise ClipError(tr("The virtual layer could not be created: {0}", message or "?"))
 
     if layer.crs() != source.crs():

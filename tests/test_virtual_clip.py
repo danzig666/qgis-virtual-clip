@@ -147,6 +147,14 @@ try:
     check("same layer rejected", False)
 except clip_core.ClipError:
     check("same layer rejected", True)
+real_sql = clip_core.build_sql
+clip_core.build_sql = lambda *args: "SELECT no_such_column FROM vc_input"
+try:
+    clip_core.create_clip_layer(lines, mask, "x")
+    check("engine error is reported", False)
+except Exception as error:  # noqa: BLE001
+    check("engine error is reported", isinstance(error, clip_core.ClipError) and "no_such_column" in str(error), repr(error))
+clip_core.build_sql = real_sql
 check("unique name", clip_core.unique_layer_name("Maszk") == "Maszk (2)")
 
 
